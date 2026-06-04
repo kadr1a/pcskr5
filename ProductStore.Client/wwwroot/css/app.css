@@ -1,0 +1,327 @@
+:root,
+[data-theme="light"] {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #5c5c7a;
+    --border-color: #dde1e8;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --sidebar-start: rgb(5, 39, 103);
+    --sidebar-end: #3a0647;
+    --top-row-bg: #f7f7f7;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+    --bg: #0f1419;
+    --surface: #1a2332;
+    --text: #e8eaed;
+    --text-muted: #9aa0a6;
+    --border-color: #2d3748;
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+    --danger: #f87171;
+    --danger-hover: #fca5a5;
+    --sidebar-start: #1a2332;
+    --sidebar-end: #0f1419;
+    --top-row-bg: #1a2332;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 1.15rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+.content {
+    padding-top: 1.25rem;
+}
+
+.app-title {
+    font-weight: 600;
+}
+
+.theme-toggle {
+    border: 1px solid var(--border-color);
+    background: var(--surface);
+    color: var(--text);
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary);
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    flex: 1;
+    min-width: 140px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: var(--border-color);
+    color: var(--text);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: var(--danger-hover);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.85rem;
+}
+
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.products-table th,
+.products-table td {
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.products-table th {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.products-table tbody tr:hover {
+    background: var(--bg);
+}
+
+.actions-cell {
+    white-space: nowrap;
+}
+
+.actions-cell .btn {
+    margin-right: 0.35rem;
+}
+
+.status-message {
+    color: var(--text-muted);
+}
+
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+}
+
+.alert-danger {
+    background: rgba(220, 38, 38, 0.15);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.modal-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    z-index: 1001;
+    min-width: 320px;
+    max-width: 90vw;
+    box-shadow: var(--shadow);
+}
+
+.modal-dialog h3 {
+    margin-top: 0;
+}
+
+.validation-message {
+    color: var(--danger);
+    font-size: 0.85rem;
+}
+
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+.blazor-error-boundary {
+    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHZpZXdCb3g9IjAgMCA1NiA0OSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEzLjUgNi41TDIwLjUgMjcuNUgyMS41TDI4LjUgNi41SDM1LjVMMjcuNSAzMi41SDE0LjVMMTMuNSA2LjVaIiBmaWxsPSIjRkY2QjZCIi8+CjxwYXRoIGQ9Ik0yOC41IDYuNUwzNS41IDI3LjVIMzYuNUw0My41IDYuNUg1MC41TDQyLjUgMzIuNUgyOS41TDI4LjUgNi41WiIgZmlsbD0iI0ZGNkI2QiIvPgo8L3N2Zz4K) no-repeat 1rem/1.8rem, #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+.blazor-error-boundary::after {
+    content: 'An error has occurred.';
+}
+
+.loading-progress {
+    position: relative;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    margin: 20vh auto 1rem auto;
+}
+
+.loading-progress circle {
+    fill: none;
+    stroke: #e0e0e0;
+    stroke-width: 0.6rem;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+}
+
+.loading-progress circle:last-child {
+    stroke: #1b6ec2;
+    stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+    transition: stroke-dasharray 0.05s ease-in-out;
+}
+
+.loading-progress-text {
+    position: absolute;
+    text-align: center;
+    font-weight: bold;
+    inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+}
+
+.loading-progress-text:after {
+    content: var(--blazor-load-percentage-text, "Loading");
+}
+
+@media (max-width: 768px) {
+    .products-table {
+        font-size: 0.85rem;
+    }
+
+    .products-table th:nth-child(3),
+    .products-table td:nth-child(3) {
+        display: none;
+    }
+}

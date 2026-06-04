@@ -1,0 +1,242 @@
+@page "/"
+@inject ProductService ProductService
+
+<PageTitle>Товары</PageTitle>
+
+<h1>Каталог товаров</h1>
+
+@if (_loading)
+{
+    <p class="status-message">Загрузка...</p>
+}
+else if (!string.IsNullOrEmpty(_error))
+{
+    <p class="alert alert-danger">@_error</p>
+}
+else
+{
+    <section class="panel">
+        <h2>@(_editMode ? "Изменение товара" : "Добавление товара")</h2>
+        <EditForm Model="_formProduct" OnValidSubmit="SaveProductAsync">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            @if (_editMode)
+            {
+                <div class="form-group">
+                    <label>ID</label>
+                    <input class="form-control" value="@_formProduct.Id" disabled />
+                </div>
+            }
+
+            <div class="form-group">
+                <label for="name">Название</label>
+                <InputText id="name" class="form-control" @bind-Value="_formProduct.Name" />
+            </div>
+
+            <div class="form-group">
+                <label for="description">Описание</label>
+                <InputTextArea id="description" class="form-control" @bind-Value="_formProduct.Description" rows="3" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="price">Цена (₽)</label>
+                    <InputNumber id="price" class="form-control" @bind-Value="_formProduct.Price" />
+                </div>
+                <div class="form-group">
+                    <label for="stock">На складе</label>
+                    <InputNumber id="stock" class="form-control" @bind-Value="_formProduct.Stock" />
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    @(_editMode ? "Сохранить изменения" : "Добавить товар")
+                </button>
+                @if (_editMode)
+                {
+                    <button type="button" class="btn btn-secondary" @onclick="CancelEdit">Отмена</button>
+                }
+            </div>
+        </EditForm>
+    </section>
+
+    <section class="panel">
+        <h2>Список товаров</h2>
+        @if (_products.Count == 0)
+        {
+            <p class="status-message">Товаров пока нет.</p>
+        }
+        else
+        {
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Описание</th>
+                        <th>Цена</th>
+                        <th>Склад</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in _products)
+                    {
+                        <tr>
+                            <td>@product.Id</td>
+                            <td>@product.Name</td>
+                            <td>@product.Description</td>
+                            <td>@product.Price.ToString("N2") ₽</td>
+                            <td>@product.Stock</td>
+                            <td class="actions-cell">
+                                <button type="button" class="btn btn-sm btn-outline" @onclick="() => StartEdit(product)">Изменить</button>
+                                <button type="button" class="btn btn-sm btn-danger" @onclick="() => AskDelete(product)">Удалить</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+}
+
+@if (_productToDelete is not null)
+{
+    <div class="modal-backdrop" @onclick="CancelDelete"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+        <h3>Подтверждение удаления</h3>
+        <p>Удалить товар «<strong>@_productToDelete.Name</strong>» (ID: @_productToDelete.Id)?</p>
+        <div class="form-actions">
+            <button type="button" class="btn btn-danger" @onclick="ConfirmDeleteAsync">Да, удалить</button>
+            <button type="button" class="btn btn-secondary" @onclick="CancelDelete">Отмена</button>
+        </div>
+    </div>
+}
+
+@code {
+    private List<Product> _products = new();
+    private Product _formProduct = new();
+    private Product? _productToDelete;
+    private bool _loading = true;
+    private bool _editMode;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProductsAsync();
+    }
+
+    private async Task LoadProductsAsync()
+    {
+        _loading = true;
+        _error = null;
+        try
+        {
+            _products = await ProductService.GetProductsAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = $"Ошибка загрузки: {ex.Message}";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private void StartEdit(Product product)
+    {
+        _editMode = true;
+        _formProduct = new Product
+        {
+            Id = product.Id,
+            Name = product.Name,
+            Description = product.Description,
+            Price = product.Price,
+            Stock = product.Stock
+        };
+    }
+
+    private void CancelEdit()
+    {
+        _editMode = false;
+        ResetForm();
+    }
+
+    private void ResetForm()
+    {
+        _formProduct = new Product();
+    }
+
+    private async Task SaveProductAsync()
+    {
+        _error = null;
+        try
+        {
+            if (_editMode)
+            {
+                var ok = await ProductService.UpdateProductAsync(_formProduct);
+                if (!ok)
+                {
+                    _error = "Не удалось обновить товар.";
+                    return;
+                }
+                _editMode = false;
+            }
+            else
+            {
+                var created = await ProductService.CreateProductAsync(_formProduct);
+                if (created is null)
+                {
+                    _error = "Не удалось добавить товар.";
+                    return;
+                }
+            }
+
+            ResetForm();
+            await LoadProductsAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = $"Ошибка сохранения: {ex.Message}";
+        }
+    }
+
+    private void AskDelete(Product product) => _productToDelete = product;
+
+    private void CancelDelete() => _productToDelete = null;
+
+    private async Task ConfirmDeleteAsync()
+    {
+        if (_productToDelete is null) return;
+
+        _error = null;
+        try
+        {
+            var ok = await ProductService.DeleteProductAsync(_productToDelete.Id);
+            if (!ok)
+            {
+                _error = "Не удалось удалить товар.";
+            }
+            else
+            {
+                if (_editMode && _formProduct.Id == _productToDelete.Id)
+                {
+                    _editMode = false;
+                    ResetForm();
+                }
+                await LoadProductsAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            _error = $"Ошибка удаления: {ex.Message}";
+        }
+        finally
+        {
+            _productToDelete = null;
+        }
+    }
+}
